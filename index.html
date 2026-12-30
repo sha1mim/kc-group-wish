@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 🎆 | Khecha Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--g:#ffd400;--bg:#070712}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:var(--bg);color:#fff;font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+  body{background:radial-gradient(ellipse at 50% 0%,#241a4d 0%,#070712 65%) fixed}
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+  #gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle,#1d1533,#04040a);text-align:center;padding:20px;transition:opacity .6s}
+  #gate h2{font-family:'Galada',cursive;font-size:clamp(34px,9vw,60px);color:var(--g)}
+  #enter{font:700 20px 'Hind Siliguri';padding:14px 34px;border:0;border-radius:50px;background:var(--g);color:#111;cursor:pointer;box-shadow:0 0 30px rgba(255,212,0,.5);animation:pulse 1.3s infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+
+  main{position:relative;z-index:10;max-width:760px;margin:0 auto;padding:36px 16px 60px;text-align:center}
+  .hny{font-family:'Galada',cursive;font-size:clamp(30px,8vw,52px)}
+  .year{font-family:'Galada',cursive;font-size:clamp(90px,28vw,190px);line-height:1;background:linear-gradient(180deg,#fff2a8,#ffd400 55%,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,200,0,.55));animation:glow 2.5s ease-in-out infinite}
+  @keyframes glow{50%{filter:drop-shadow(0 0 40px rgba(255,200,0,.9))}}
+  .sub{opacity:.85;font-size:18px;margin:6px 0 20px}
+
+  .cd{display:flex;gap:10px;justify-content:center;margin:0 0 26px}
+  .cd div{min-width:68px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+  .cd b{display:block;font-size:28px;color:var(--g)}
+  .cd small{font-size:13px;opacity:.75}
+
+  .photo{padding:4px;border-radius:20px;background:linear-gradient(135deg,var(--g),#ff3d6e,#7a5cff);box-shadow:0 0 45px rgba(122,92,255,.45)}
+  .slider{position:relative;aspect-ratio:4/3;border-radius:17px;overflow:hidden;background:#000}
+  .slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 5s ease}
+  .slider img.on{opacity:1;transform:scale(1)}
+  .dots{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+  .dots i.on{background:var(--g);transform:scale(1.3)}
+  .cap{margin-top:10px;font-size:15px;opacity:.8}
+
+  .msg{margin:26px auto 0;padding:20px;max-width:600px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);font-size:18px;line-height:1.8}
+  .msg b{color:var(--g)}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btns button{font:600 16px 'Hind Siliguri';padding:11px 20px;border-radius:40px;border:1px solid var(--g);background:transparent;color:var(--g);cursor:pointer}
+  .btns button:active{background:var(--g);color:#111}
+  footer{margin-top:34px;letter-spacing:5px;font-size:13px;opacity:.65}
+  footer span{display:block;letter-spacing:2px;margin-bottom:4px;font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <h2>🎆 নতুন বছর ২০২৭ 🎆</h2>
+  <p>উদযাপন শুরু করতে ক্লিক করো</p>
+  <button id="enter">শুরু করো 🎉</button>
+</div>
+
+<canvas id="fx"></canvas>
+
+<main>
+  <div class="hny">Happy New Year</div>
+  <div class="year">2027</div>
+  <p class="sub" id="sub">নতুন বছর আসতে বাকি...</p>
+
+  <div class="cd" id="cd">
+    <div><b id="d">0</b><small>দিন</small></div>
+    <div><b id="h">0</b><small>ঘণ্টা</small></div>
+    <div><b id="m">0</b><small>মিনিট</small></div>
+    <div><b id="s">0</b><small>সেকেন্ড</small></div>
+  </div>
+
+  <div class="photo"><div class="slider" id="slider"></div></div>
+  <div class="dots" id="dots"></div>
+  <p class="cap">আমাদের সবার একসাথে ✨</p>
+
+  <div class="msg">
+    পুরোনো বছরের সব দুঃখ-কষ্ট পেছনে ফেলে, নতুন বছরে সবার জীবনে আসুক <b>সুখ, সাফল্য আর অনেক হাসি</b>। খেচা গ্রুপের সবাইকে জানাই <b>নববর্ষের শুভেচ্ছা</b>! 🥳
+  </div>
+
+  <div class="btns">
+    <button id="again">🎆 আতশবাজি</button>
+    <button id="mute">🔊 মিউজিক বন্ধ</button>
+  </div>
+
+  <footer><span>POWERED BY</span>KHECHA GROUP</footer>
+</main>
+
+<script>
+/* ====== সেটিংস ====== */
+const TARGET = new Date('2027-01-01T00:00:00+06:00'); // বাংলাদেশ সময় ১ জানুয়ারি ২০২৭
+const PHOTOS = ['photo.jpg', 'photo2.jpg', 'photo3.jpg'];  // এখানে ছবির নামগুলো লেখো (কমা দিয়ে), যত খুশি যোগ করা যাবে
+const SLIDE_SECONDS = 4;                                     // কত সেকেন্ড পরপর ছবি বদলাবে
+const MUSIC_FILE = 'music.mp3';  // তোমার গানের ফাইলের নাম। ফাইল না পেলে নিজে তৈরি করা মিউজিক বাজবে
+
+const cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+let W, H; const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+addEventListener('resize', resize); resize();
+const rnd = (a,b) => a + Math.random()*(b-a);
+const colors = ['#ffd400','#ff3d6e','#7a5cff','#00e5ff','#7CFF6B','#ff8a00','#ffffff'];
+
+/* ====== সাউন্ড ====== */
+let ac, master, muted = false, audioEl;
+function noise(dur, vol, freq, type='lowpass'){
+  if(!ac || muted) return;
+  const len = ac.sampleRate*dur, buf = ac.createBuffer(1,len,ac.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len,3);
+  const s = ac.createBufferSource(); s.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+  const g = ac.createGain(); g.gain.value = vol;
+  s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+}
+const boom = () => { noise(.9,1.0,500); noise(.5,.4,3000,'highpass'); };
+function whistle(){
+  if(!ac || muted) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.setValueAtTime(400,t); o.frequency.exponentialRampToValueAtTime(1500,t+.7);
+  g.gain.setValueAtTime(.05,t); g.gain.linearRampToValueAtTime(0,t+.7);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(t+.75);
+}
+
+/* ====== ব্যাকগ্রাউন্ড মিউজিক (নিজে তৈরি, কপিরাইট ঝামেলা নেই) ====== */
+const hz = n => 440*Math.pow(2, (n-69)/12);
+const chords = [[60,64,67],[57,60,64],[53,57,60],[55,59,62]];  // C Am F G
+const BEAT = 60/108;
+let nextT = 0, step = 0, musicTimer;
+function tone(note, t, dur, vol, type){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = hz(note);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+}
+function schedule(){
+  while(nextT < ac.currentTime + .6){
+    const bar = Math.floor(step/8)%4, i = step%8, ch = chords[bar];
+    if(i===0){ ch.forEach(n => tone(n-12, nextT, BEAT*4, .05, 'sine')); tone(ch[0]-24, nextT, BEAT*2, .09, 'triangle'); }
+    const arp = [ch[0],ch[1],ch[2],ch[1]+12,ch[2]+12,ch[1]+12,ch[2],ch[1]];
+    tone(arp[i]+12, nextT, BEAT*.9, .07, 'triangle');
+    if(i%2===0 && bar%2===1) tone(ch[2]+24, nextT, BEAT*.5, .025, 'sine'); // হালকা ঝিলমিল
+    nextT += BEAT/2; step++;
+  }
+}
+function startSynth(){
+  if(master) return;
+  master = ac.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ac.destination);
+  nextT = ac.currentTime + .1; schedule(); musicTimer = setInterval(schedule, 200);
+}
+function startMusic(){
+  if(!MUSIC_FILE) return startSynth();
+  audioEl = new Audio(MUSIC_FILE); audioEl.loop = true; audioEl.volume = .7;
+  audioEl.addEventListener('error', startSynth);          // ফাইল না থাকলে বিল্ট-ইন মিউজিক
+  audioEl.play().catch(startSynth);
+}
+
+/* ====== আতশবাজি ====== */
+const rockets = [], parts = [];
+function launch(){
+  rockets.push({x:rnd(W*.1,W*.9), y:H, ty:rnd(H*.08,H*.42), vy:-rnd(9,13), c:colors[Math.random()*colors.length|0]});
+  whistle();
+}
+function explode(x,y,c){
+  boom(); const c2 = colors[Math.random()*colors.length|0];
+  for(let i=0;i<100;i++){
+    const a = Math.PI*2*i/100, sp = rnd(1.5,6.8);
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,d:rnd(.008,.016),c:i%2?c:c2,r:2.4,g:.05});
+  }
+}
+function loop(){
+  ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation = 'lighter';
+  for(let i=rockets.length-1;i>=0;i--){
+    const r = rockets[i]; r.y += r.vy; r.vy *= .985;
+    ctx.fillStyle = r.c; ctx.beginPath(); ctx.arc(r.x,r.y,2.5,0,7); ctx.fill();
+    if(r.y <= r.ty || r.vy > -2){ explode(r.x,r.y,r.c); rockets.splice(i,1); }
+  }
+  for(let i=parts.length-1;i>=0;i--){
+    const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .985; p.life -= p.d;
+    if(p.life <= 0){ parts.splice(i,1); continue; }
+    ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*p.life+.5,0,7); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; requestAnimationFrame(loop);
+}
+loop();
+const showers = n => { for(let i=0;i<n;i++) setTimeout(launch, i*350 + rnd(0,200)); };
+
+/* ====== কাউন্টডাউন ====== */
+let celebrated = false;
+function tick(){
+  const diff = TARGET - Date.now();
+  if(diff <= 0){
+    document.getElementById('cd').style.display = 'none';
+    document.getElementById('sub').textContent = '🎉 শুভ নববর্ষ ২০২৭! 🎉';
+    if(!celebrated && ac){ celebrated = true; showers(14); }
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  d.textContent = Math.floor(s/86400); h.textContent = Math.floor(s%86400/3600);
+  m.textContent = Math.floor(s%3600/60); document.getElementById('s').textContent = s%60;
+}
+setInterval(tick, 1000); tick();
+
+/* ====== স্লাইডশো ====== */
+const slider = document.getElementById('slider'), dots = document.getElementById('dots'), imgs = [];
+PHOTOS.forEach((src,i) => {
+  const im = new Image(); im.alt = 'Khecha Group'; im.src = src;
+  im.onerror = () => { im.remove(); imgs[imgs.indexOf(im)] = null; };  // ফাইল না থাকলে বাদ
+  slider.appendChild(im); imgs.push(im);
+});
+let cur = -1;
+function nextSlide(){
+  const ok = imgs.map((im,i) => im ? i : -1).filter(i => i >= 0);
+  if(!ok.length) return;
+  imgs.forEach(im => im && im.classList.remove('on'));
+  cur = ok[(ok.indexOf(cur) + 1) % ok.length];
+  imgs[cur].classList.add('on');
+  dots.innerHTML = ok.map(i => `<i class="${i===cur?'on':''}"></i>`).join('');
+}
+nextSlide(); setInterval(nextSlide, SLIDE_SECONDS*1000);
+
+/* ====== শুরু ====== */
+let party;
+document.getElementById('enter').addEventListener('click', () => {
+  ac = new (window.AudioContext || window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+  const g = document.getElementById('gate'); g.style.opacity = 0; setTimeout(() => g.remove(), 600);
+  startMusic(); showers(8); tick();
+  party = setInterval(() => { if(!document.hidden) launch(); }, 2600);
+});
+document.getElementById('again').onclick = () => showers(7);
+document.getElementById('mute').onclick = e => {
+  muted = !muted;
+  if(master) master.gain.value = muted ? 0 : 1;
+  if(audioEl) audioEl.muted = muted;
+  e.target.textContent = muted ? '🔇 মিউজিক চালু' : '🔊 মিউজিক বন্ধ';
+};
+addEventListener('pointerdown', e => { if(ac && !e.target.closest('button')) explode(e.clientX, e.clientY, colors[Math.random()*colors.length|0]); });
+</script>
+</body>
+</html>
